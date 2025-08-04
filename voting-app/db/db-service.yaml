@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  labels:
+    app: db
+    favorite: count-dankula
+spec:
+  selector:
+    app: db
+  ports:
+    - protocol: TCP
+      port: 5432 #service port
+      targetPort: 5432 #container port (pods)
+  type: ClusterIP
